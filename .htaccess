@@ -1,0 +1,34 @@
+# AstroYogiShreeRam — Apache / LiteSpeed helpers (domain root)
+DirectoryIndex index.php
+Options -Indexes
+
+# Production 404 (site is at domain root — NOT /yogi/)
+ErrorDocument 404 /404.php
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteBase /
+
+  # Allow real files and directories
+  RewriteCond %{REQUEST_FILENAME} -f [OR]
+  RewriteCond %{REQUEST_FILENAME} -d
+  RewriteRule ^ - [L]
+</IfModule>
+
+# Explicitly allow static assets (prevents some host "hotlink" / security blocks)
+<IfModule mod_authz_core.c>
+  <FilesMatch "\.(?i:css|js|mjs|map|jpg|jpeg|png|gif|webp|svg|ico|mp4|webm|woff2?|ttf|eot|txt|xml|json)$">
+    Require all granted
+  </FilesMatch>
+</IfModule>
+
+# Cache static assets
+<IfModule mod_expires.c>
+  ExpiresActive On
+  ExpiresByType image/png "access plus 7 days"
+  ExpiresByType image/jpeg "access plus 7 days"
+  ExpiresByType image/webp "access plus 7 days"
+  ExpiresByType text/css "access plus 2 days"
+  ExpiresByType application/javascript "access plus 2 days"
+  ExpiresByType video/mp4 "access plus 7 days"
+</IfModule>

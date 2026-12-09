@@ -1,0 +1,12 @@
+# Allow public access to all static assets
+<IfModule mod_authz_core.c>
+  Require all granted
+</IfModule>
+
+# Legacy Apache
+<IfModule !mod_authz_core.c>
+  Order allow,deny
+  Allow from all
+</IfModule>
+
+Options -Indexes

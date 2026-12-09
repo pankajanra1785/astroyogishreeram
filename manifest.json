@@ -1,0 +1,23 @@
+{
+  "name": "AstroYogiShreeRam",
+  "short_name": "AstroYogi",
+  "description": "Vedic astrology consultation by Jyotishacharya Shree Ram Sharma — Greater Noida, Noida & Ghaziabad",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#FFFDF8",
+  "theme_color": "#7B1113",
+  "lang": "en-IN",
+  "icons": [
+    {
+      "src": "/assets/images/brand/favicon.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any maskable"
+    },
+    {
+      "src": "/assets/images/brand/logo.png",
+      "sizes": "512x512",
+      "type": "image/png"
+    }
+  ]
+}

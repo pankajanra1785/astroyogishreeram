@@ -1,0 +1,7 @@
+User-agent: *
+Allow: /
+
+# Internal editorial list — optional noindex via meta; still allow crawl of public blogs
+Disallow: /tools/
+
+Sitemap: https://astroyogishreeram.com/sitemap.xml
